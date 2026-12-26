@@ -1,0 +1,72 @@
+# ==============================================================================
+# Build Directories (Visual Studio & Custom Output Folders)
+# ==============================================================================
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bin/
+obj/
+
+# ==============================================================================
+# Visual Studio User-Specific & Cache Files
+# ==============================================================================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vfproj.*.user
+*.vcxproj.user
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+*.ipch/
+ipch/
+*.tlog
+*.log
+BuildLog.htm
+
+# ==============================================================================
+# Compiled Fortran, C, and Linker Artifacts
+# ==============================================================================
+# Executables & Libraries
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+
+# Object & Fortran Module Files
+*.obj
+*.o
+*.mod
+*.smod
+*.mod.stamp
+
+# Debug Symbols & Precompiled Headers
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.pch
+*.gch
+
+# ==============================================================================
+# Operating System & Editor Temp Files
+# ==============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.bak

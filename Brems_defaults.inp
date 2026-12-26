@@ -1,0 +1,565 @@
+! Default values of parameters of BREMS when the kinetic energy of the incident electron (T1) is 100 keV and the photon energy (Ep) is 10 keV
+
+! Default values of the parameters that are used only by the main program:
+
+accuracy_level=1		! 1
+firstStage=1			! 2
+lastStage=3			! 3
+overwrite=-1			! 4
+Z_max_Born=2			! 5
+T2_min_Born=0.5			! 6
+Z_def=0				! 7
+T1_Kmax_mode_thr=10		! 8
+tip_thr=0.1			! 9
+show_CPU_time=0			! 10
+T2_thr_mu1=1			! 11
+T2_thr_mu2=0.1			! 12
+S_data=1			! 13 (depends on T1_Kmax_mode_thr0+)
+
+! Default values of the parameters that are used in stage 1:
+
+! 1.1. Physical parameters and parameters defining the point-nucleus screening function:
+! Z=13				! 1.1.1 (has no default value; must be specified explicitly)
+! T1=0.1			! 1.1.2 (has no default value; must be specified explicitly)
+! T2=0.09			! 1.1.3 (has no default value; must be specified explicitly, except when parameter "Ep" is specified)
+! Ep=0.01			! 1.1.4 (has no default value; must be specified explicitly, except when parameter "T2" is specified)
+IV=3				! 1.1.5
+'dirV=V/Kohn-Sham/'		! 1.1.6 (used only when parameter fn_V is equal to the empty string)
+'fn_V='				! 1.1.7
+appr=1				! 1.1.8 (used only when parameter IV is equal to 1 or 2)
+Z_V=0				! 1.1.9
+Zi=0				! 1.1.10 (used only when parameter IV is not equal to 1)
+Zi_V=0				! 1.1.11
+rmin=10				! 1.1.12 (used only when IV=2 and appr=2)
+rmax=1e4			! 1.1.13 (used only with "IV=2 appr=2" or "IV=2 appr=4")
+nr=601				! 1.1.14 (used only when IV=2 and appr=2)
+V_parms=2			! 1.1.15 (used only when IV=2)
+factor1=0.7			! 1.1.16 (used only with "IV=2 V_parms=1")
+exp1=0.05			! 1.1.17 (used only with "IV=2 V_parms=1")
+factor2=0.2			! 1.1.18 (used only with "IV=2 V_parms=1")
+exp2=0.01			! 1.1.19 (used only with "IV=2 V_parms=1")
+factor3=0.1			! 1.1.20 (used only with "IV=2 V_parms=1")
+exp3=0.001			! 1.1.21 (used only with "IV=2 V_parms=1")
+'file_parms=FitData.txt'	! 1.1.21 (used only with "IV=2 V_parms=2")
+'file_parms_lo=FitData_lo.txt'	! 1.1.23 (used only with "IV=2 V_parms=2")
+quad=1				! 1.1.24 (used only with "IV=2 V_parms=2")
+Taylor=1			! 1.1.25 (used only with "IV=2 appr>1" or "IV=3")
+'file_Taylor=TaylorCoefs.txt'	! 1.1.26 (used only with "IV=3 Taylor=1")
+r_spline=-1			! 1.1.27 (used only with "IV=3 Taylor=0", "IV=2 appr=3", or "IV=2 appr=4")
+'file_r_spline='		! 1.1.28 (used only with "IV=3 Taylor=0", "IV=2 appr=3", or "IV=2 appr=4")
+'dirV_aux=V/Kohn-Sham/'		! 1.1.29
+expExtrap=1			! 1.1.30 (used only with "IV=2 appr>1")
+expInterp=1			! 1.1.31 (used only with "IV=2 appr>1" or "IV=3")
+V_scr_0=1			! 1.1.31
+
+! 1.2. Parameters defining the finite-nucleus correction of the screening function:
+nuclear_model=-3		! 1.2.1
+Rn=0				! 1.2.2
+A=0				! 1.2.3
+lred_Rn_thr=40			! 1.2.4
+Rn_max=20			! 1.2.5
+Rn_grid=400			! 1.2.6
+
+! 1.3. Parameters defining the sets of S integrals and of terms of the truncated partial-wave series:
+Kmin1=1				! 1.3.1
+Kmax1=80			! 1.3.2 (depends on T1, Ep, and accuracy_level)
+isAbs_K1=1			! 1.3.3
+Kmin2=1				! 1.3.4
+Kmax2=80			! 1.3.5 (depends on T1, Ep, and accuracy_level)
+isAbs_K2=1			! 1.3.6
+k12ratio=1			! 1.3.7 (depends on T1 and Ep)
+k2_breakpoint1=30		! 1.3.8 (depends on Kmax2)
+k2_step_first=5			! 1.3.9 (depends on Kmax2)
+k2_step_last=5			! 1.3.10 (depends on Kmax2)
+lmin=0				! 1.3.11
+lmax=80				! 1.3.12 (depends on T1, Ep, and accuracy_level)
+lmax_MP=32 			! 1.3.13 (= lmin + (lmax - lmin) * lmax_MP_ratio)
+lmax_MP_ratio=0.4		! 1.3.14 (depends on T1 and Ep)
+l_interp1=-1			! 1.3.15 (depends on T1, Kmax1, and Kmax2)
+l_step_incr=2			! 1.3.16 (not used when l_interp1=-1)
+l_step_max=58			! 1.3.17 (not used when l_interp1=-1)
+l_k2_thr=30			! 1.3.18 (not used when l_interp1=-1)
+
+! 1.4. Parameters defining the alternative set of S integrals:
+T1_Kmax_mode_thr0+=1		! 1.4.1
+T1_Kmax_mode_thr1+=10		! 1.4.2
+T1_Kmax_mode_thr2+=85		! 1.4.3
+Kmax1_min+=500			! 1.4.4
+Kmax1_max+=2000			! 1.4.5
+
+! 1.5. Parameters defining the cutoff radius and other threshold values of the radial coordinate:
+nPoints=1000000000		! 1.5.1
+pr_Bessel=0			! 1.5.2
+pr_transition2=-800		! 1.5.3
+R_atom=-20			! 1.5.4 (depends on T1)
+r0_Kmax_p_min=1.1		! 1.5.5
+tol_V=1				! 1.5.6
+Q_last=-1e-8			! 1.5.7 (depends on accuracy_level)
+R_atom_delta=0			! 1.5.8
+R_atom_delta+=0			! 1.5.9
+
+! 1.6. Parameters controlling the selection of alternative calculation methods:
+pr_transition=0			! 1.6.1 (depends on IV)
+iExact=0			! 1.6.2 (used only in the case "IV=1")
+method=3			! 1.6.3
+Jtest_interval=-1		! 1.6.4
+Jtest_period=20			! 1.6.5
+nmult_ratio=0			! 1.6.6
+nterms3_max=20			! 1.6.7
+
+! 1.7. Parameters controlling the accuracy of intermediate calculations:
+nterms_max=100			! 1.7.1
+nterms_max_J=150		! 1.7.2
+step1=0.001			! 1.7.3 (used only when parameter "method" is equal to 1)
+pr_incr=0.1			! 1.7.4
+r_incr_max=-0.01		! 1.7.5
+tol_A=0				! 1.7.6 (depends on R_atom, accuracy_level, and method)
+tol_delta=0			! 1.7.7 (depends on R_atom, accuracy_level, and method)
+delta_V_max=0.01		! 1.7.8
+acc_fact=1			! 1.7.9
+j_QP=2				! 1.7.10
+ndp=-300			! 1.7.11 (depends on min(T2,Ep))
+tol_test_a=1e-6			! 1.7.12
+
+! 1.8. Parameters controlling the type and number of datasets to be created:
+iTestRun=1			! 1.8.1
+j_file=0			! 1.8.2
+del_S_n=1			! 1.8.3
+
+! 1.9. Parameters defining the names of input and output files, and the conditions for overwriting:
+'prefix='			! 1.9.1
+'suffix='			! 1.9.2
+!Ep00=1				! 1.9.3 (used only in the case "Ep=0" and only when specified explicitly)
+r_fileName=0			! 1.9.4 (used only when Ep is nonzero and iTestRun is equal to 2 or -1)
+'prefix0='			! 1.9.5 (used only in conjunction with parameter "Ep00" or "r_fileName")
+'suffix0='			! 1.9.6 (used only in conjunction with parameter "Ep00" or "r_fileName")
+start_suffix=0			! 1.9.7
+iSkip=-1			! 1.9.8
+update_n=0			! 1.9.9
+'prefix_suffix_n='		! 1.9.10
+
+! 1.10. Parameters controlling the splitting of S-integral data into several subsets:
+split_n=0			! 1.10.1
+split_a=0			! 1.10.2
+'splitInfo=SplitInfo.txt'	! 1.10.3
+piece_n=0			! 1.10.4
+piece_a=0			! 1.10.5
+
+! Default values of the parameters that are used in stage 2:
+
+! 2.1. Physical parameters:
+! 2.1.1-4 - same as 1.1.1-4
+
+! 2.2. Parameters defining the sets of S integrals and of terms of the truncated partial-wave series:
+! 2.2.1-12 - same as 1.3.1-12
+lmax2=80			! 2.2.13 (=lmax)
+! 2.2.14-17 - same as 1.3.15-18
+k2_excl_last=0			! 2.2.18 (=1 in the case "IV=1", and =0 otherwise)
+lmax_decr=-8			! 2.2.19 (=-max(1,min(10,lmax/10)))
+
+! 2.3. Parameters defining the set of angles:
+theta_min=0			! 2.3.1
+theta_max1=180			! 2.3.2 (depends on T1)
+np1=181				! 2.3.3 (depends on T1)
+theta_max2=180			! 2.3.4 (used only when np2 > 0)
+np2=0				! 2.3.5 (depends on T1)
+
+! 2.4. Parameters controlling calculation of the Wigner 3j coefficients:
+'dir_3j=3j'			! 2.4.1
+lock_3j=0			! 2.4.2
+update_3j_start=81		! 2.4.3
+update_3j_end=160		! 2.4.4
+update_3j_format=0		! 2.4.5
+only_3j=0			! 2.4.6
+start_3j=81			! 2.4.7 (used with only_3j=1)
+end_3j=2000			! 2.4.8 (used with only_3j=1)
+
+! 2.5. Parameters defining the names of input and output files, and the conditions for overwriting:
+! 2.5.1-2 - same as 1.9.1-2
+'prefix2='			! 2.5.3
+use_current_folder2=0		! 2.5.4
+'suffix2_CS='			! 2.5.5
+'suffix2_DCS='			! 2.5.6
+iCalculate=1			! 2.5.7
+
+! 2.6. Other parameters:
+del_S_int=0			! 2.6.1
+del_S_int+=0			! 2.6.2
+checkTabPos=1			! 2.6.3 (applied to files "CS.txt" and "CS_2.txt")
+
+! Default values of the parameters that are used in stage 3:
+
+! 3.1. Physical parameters:
+! 3.1.1-5 - same as 1.1.1-5
+
+! 3.2. Parameters defining the subset of data to analyze:
+kmax_fit=-1			! 3.2.1
+kmin_fit=1			! 3.2.2
+fitRange_CS=3			! 3.2.3
+fitRange_DCS=3			! 3.2.4
+Nfit_CS=0			! 3.2.5
+Nfit_DCS=0			! 3.2.6
+shift_k_max_CS=1000		! 3.2.7
+shift_k_max_DCS=1000		! 3.2.8
+shift_k_max_ratio=0.25		! 3.2.9
+range_ratio_max=10		! 3.2.10
+fit_SF_DCS=2			! 3.2.11
+tol_err_test=0			! 3.2.12
+fitMode=1			! 3.2.13
+shift_k_mode_CS=1		! 3.2.14
+shift_k_mode_DCS=1		! 3.2.15
+fitRegionRatio_CS=0.8		! 3.2.16 (used only when shift_k_mode_CS > 1)
+fitRegionRatio_DCS=0.8		! 3.2.17 (used only when shift_k_mode_DCS > 1)
+maxMovingAvgErrRatio_CS=1e30	! 3.2.18 (used only when shift_k_mode_CS > 1)
+maxMovingAvgErrRatio_DCS=1e30	! 3.2.19 (used only when shift_k_mode_DCS > 1)
+maxShiftErrRatio_CS=1		! 3.2.20 (used only when shift_k_mode_CS > 1)
+maxShiftErrRatio_DCS=1		! 3.2.21 (used only when shift_k_mode_DCS > 1)
+shiftSelection_CS=1		! 3.2.22 (used only when shift_k_mode_CS > 1)
+shiftSelection_DCS=4		! 3.2.23 (used only when shift_k_mode_DCS > 1)
+Npasses_CS=1			! 3.2.24 (can be equal to 2 only when shift_k_mode_CS > 1)
+Npasses_DCS=1			! 3.2.25 (can be equal to 2 only when shift_k_mode_DCS > 1)
+fitRange2_CS=2			! 3.2.26 (used only when Npasses_CS=2)
+fitRange2_DCS=2			! 3.2.27 (used only when Npasses_DCS=2)
+shift_k_max2_CS=19		! 3.2.28 (used only when Npasses_CS=2)
+shift_k_max2_DCS=19		! 3.2.29 (used only when Npasses_DCS=2)
+
+! 3.3. Parameters defining the set of angles:
+! 3.3.1-5 - same as 2.3.1-5
+
+! 3.4. Parameters controlling the accuracy of intermediate calculations:
+tol1=1e-6			! 3.4.1
+tol2=1e-6			! 3.4.2
+tol3=1e-9			! 3.4.3
+rtol1=1e-9			! 3.4.4
+rtol2=1e-9			! 3.4.5
+rtol3=1e-9			! 3.4.6
+tol_range_max=0.02		! 3.4.7
+tol_range_max2=0.05		! 3.4.8
+
+! 3.5. Parameters controlling usage of reference functions:
+'prefix_ref_pn1='		! 3.5.1
+'prefix_ref_pn2='		! 3.5.2
+'prefix_ref_fn1='		! 3.5.3
+'prefix_ref_fn2='		! 3.5.4
+'suffix_ref1='			! 3.5.5
+'suffix_ref2='			! 3.5.6
+auto_naming_ref1=1		! 3.5.7
+auto_naming_ref2=1		! 3.5.8
+'prefix2_ref1=_fitted_'		! 3.5.9 (used only when parameter "auto_naming_ref1" is equal to 2)
+'prefix2_ref2=_fitted_'		! 3.5.10 (used only when parameter "auto_naming_ref2" is equal to 2)
+'name_ref_DCS1=ref1_DCS.txt'	! 3.5.11 (used only when parameter "auto_naming_ref1" is equal to 0)
+'name_ref_DCS2=ref2_DCS.txt'	! 3.5.12 (used only when parameter "auto_naming_ref2" is equal to 0)
+'name_ref_SF1=ref1_SF.txt'	! 3.5.13 (used only when parameter "auto_naming_ref1" is equal to 0)
+'name_ref_SF2=ref2_SF.txt'	! 3.5.14 (used only when parameter "auto_naming_ref2" is equal to 0)
+col_ref1=2			! 3.5.15
+col_ref2=2			! 3.5.16
+appr_ref1=0			! 3.5.17 (used only when the specified reference function data file is absent)
+appr_ref2=-2			! 3.5.18 (used only when the specified reference function data file is absent)
+IV_ref1=2			! 3.5.19 (=min(IV,2), used only when the specified reference function data file is absent)
+IV_ref2=2			! 3.5.20 (=min(IV,2), used only when the specified reference function data file is absent)
+relErr_tol_ref=0.002		! 3.5.21
+T1_thr0_1=0			! 3.5.22 (depends on appr_ref1 and IV_ref1)
+T1_thr0_2=5e-5			! 3.5.23 (depends on appr_ref2 and IV_ref2)
+T2_thr0_1=0			! 3.5.24 (depends on appr_ref1 and IV_ref1)
+T2_thr0_2=2.5e-6		! 3.5.25 (depends on appr_ref2 and IV_ref2)
+Ep_thr0_1=0			! 3.5.26 (depends on appr_ref1)
+Ep_thr0_2=1e-10			! 3.5.27 (depends on appr_ref2)
+Z_a_thr0_1=1			! 3.5.28
+Z_a_thr0_2=1			! 3.5.29
+Z_a_b_thr0_1=1e10		! 3.5.30
+Z_a_b_thr0_2=1e10		! 3.5.31
+T1_thr_fitted_1=0		! 3.5.32 (depends on appr_ref1 and IV_ref1)
+T1_thr_fitted_2=5e-5		! 3.5.33 (depends on appr_ref2 and IV_ref2)
+T2_thr_fitted_1=0		! 3.5.34 (depends on appr_ref1 and IV_ref1)
+T2_thr_fitted_2=2.5e-6		! 3.5.35 (depends on appr_ref2 and IV_ref2)
+Ep_thr_fitted_1=0		! 3.5.36 (depends on appr_ref1)
+Ep_thr_fitted_2=1e-10		! 3.5.37 (depends on appr_ref2)
+Z_a_thr_fitted_1=1		! 3.5.38
+Z_a_thr_fitted_2=1		! 3.5.39
+Z_a_b_thr_fitted_1=1e10		! 3.5.40
+Z_a_b_thr_fitted_2=1e10		! 3.5.41
+
+! 3.6. Parameters controlling the mu-correction of the partial-wave DCS:
+mode_mu=3			! 3.6.1
+maxCorr_mu=0.3			! 3.6.2
+thrCorr_mu=0			! 3.6.3
+maxDev_mu=0.02			! 3.6.4
+minWidth_mu=20			! 3.6.5
+minPoints_mu=30			! 3.6.6
+kmax_ratio_mu=0.5		! 3.6.7
+start_angle_mu=-1		! 3.6.8
+end_angle_mu=-1			! 3.6.9
+tol_range_ratio_mu1=0.3		! 3.6.10
+tol_range_ratio_mu2=0.3		! 3.6.11
+thr_range_mu1=181		! 3.6.12
+thr_range_mu2=120		! 3.6.13
+tol_mu1=0.1			! 3.6.14
+tol_mu2=0.1			! 3.6.15
+fitStart_mu=90			! 3.6.16
+fitEndOffset_mu_min=20		! 3.6.17
+fitEndOffset_mu_max=30		! 3.6.18
+n_fitEndOffset_mu=11		! 3.6.19
+fitEndOffset_mu0_min=2		! 3.6.20
+fitEndOffset_mu0_max=12		! 3.6.21
+tol_corr_mu=0.5			! 3.6.22
+fitStartOffset_mu=0		! 3.6.23
+fitEnd_mu=80			! 3.6.24
+fitRef_mu1=-1			! 3.6.25
+fitRef_mu2=-1			! 3.6.26
+fitLog_mu1=0			! 3.6.27
+fitLog_mu2=0			! 3.6.28
+fitDegree_mu_min1=3		! 3.6.29
+fitDegree_mu_max1=3		! 3.6.30
+fitDegree_mu_min2=1		! 3.6.31
+fitDegree_mu_max2=20		! 3.6.32
+polyn_mode_mu1=2		! 3.6.33
+polyn_mode_mu2=2		! 3.6.34
+compRef_mu=1			! 3.6.35
+mu=0				! 3.6.36
+MA_period_theta_mu=0		! 3.6.37
+theta_mu=-110			! 3.6.38
+polyn_thr_mu1=0.2		! 3.6.39
+polyn_thr_mu2=-1		! 3.6.40
+maxDeg_mu1=6			! 3.6.41
+maxDeg_mu2=6			! 3.6.42
+minDeg_mu1=0			! 3.6.43
+minDeg_mu2=0			! 3.6.44
+maxCorr_mu2=0.02		! 3.6.45
+minWidth_mu2=140		! 3.6.46
+OF_type_mu=2			! 3.6.47
+DCS_fit_mu=2			! 3.6.48
+mu_ref_max=-1			! 3.6.49
+verbosity_mu=0			! 3.6.50
+
+! 3.7. Parameters controlling the angular spline fitting and extrapolation of the partial-wave DCS:
+kmax_spline=-1			! 3.7.1
+spline_theta_min1=10		! 3.7.2 (used only when splineExt is non-zero)
+spline_theta_min2=10		! 3.7.3 (used only when splineExt is non-zero)
+n_spline_theta_min=1		! 3.7.4 (used only when splineExt is non-zero)
+spline_theta_max1=170		! 3.7.5 (used only when splineExt is non-zero; when spline_theta_max_thr<0, only the difference spline_theta_max2-spline_theta_max1 is used)
+spline_theta_max2=180		! 3.7.6 (used only when splineExt is non-zero; when spline_theta_max_thr<0, only the difference spline_theta_max2-spline_theta_max1 is used)
+n_spline_theta_max=6		! 3.7.7 (used only when splineExt is non-zero)
+spline_theta_max_thr=80		! 3.7.8
+relRange_thr=0.1		! 3.7.9 (used only when splineExt is non-zero)
+splineExt=0			! 3.7.10 
+splineIntRatio_min1=1e-10	! 3.7.11
+splineIntRatio_max1=1e10	! 3.7.12
+n_splineIntRatio1=-21		! 3.7.13
+splineIntRatio_min2=1e-10	! 3.7.14
+splineIntRatio_max2=1e10	! 3.7.15
+n_splineIntRatio2=-21		! 3.7.16
+splineIntRatio1_thr=0		! 3.7.17
+splineLastIntRatio_thr=1	! 3.7.18
+splineInt_min=3			! 3.7.19 (cannot be less than 3, which corresponds to 61 knots)
+splineInt_max=60		! 3.7.20
+nSplineKnots_max=62		! 3.7.21 (equivalent to absence of additional limitations, because the maximum possible number of spline knots is 61)
+splineRef0=1			! 3.7.22
+splineRef1=1			! 3.7.23
+splineRef2=0			! 3.7.24
+splineArg1=1			! 3.7.25
+splineArg2=2			! 3.7.26
+splineLog=2			! 3.7.27
+minDeg_cos=1			! 3.7.28
+maxDeg_cos=3			! 3.7.29
+tol_spline=1e-4			! 3.7.30
+maxRelDev_spl_ratio=10		! 3.7.31
+maxRelDev_spl=0.1		! 3.7.32
+splineUnc_wt=0			! 3.7.33
+splineRes_wt=1			! 3.7.34
+splineCS_wt=0			! 3.7.35
+geomAvg=1			! 3.7.36
+mainDevType=2			! 3.7.37
+devCapType=2			! 3.7.38
+
+! 3.8. Parameters controlling the angular spline fitting and extrapolation of the kmax-fitted DCS:
+spline_theta_min_fitted1=0	! 3.8.1 (used only when splineExt_fitted is non-zero)
+spline_theta_min_fitted2=0	! 3.8.2 (used only when splineExt_fitted is non-zero)
+n_spline_theta_min_fitted=1	! 3.8.3 (used only when splineExt_fitted is non-zero)
+spline_theta_max_fitted1=180	! 3.8.4 (used only when splineExt_fitted is non-zero, depends on the magnitude of correction of the DCS at large angles)
+spline_theta_max_fitted2=180	! 3.8.5 (used only when splineExt_fitted is non-zero)
+n_spline_theta_max_fitted=17	! 3.8.6 (used only when splineExt_fitted is non-zero)
+splineExt_fitted=-2		! 3.8.7
+relCorr_thr=-0.3		! 3.8.8 (used only when splineExt_fitted=1)
+splineIntRatio_min_fitted1=1e-10 ! 3.8.9
+splineIntRatio_max_fitted1=1e10	! 3.8.10
+n_splineIntRatio_fitted1=-21	! 3.8.11
+splineIntRatio_min_fitted2=1e-10 ! 3.8.12
+splineIntRatio_max_fitted2=1e10	! 3.8.13
+n_splineIntRatio_fitted2=-21	! 3.8.14
+splineIntRatio1_thr_fitted=0	! 3.8.15
+splineLastIntRatio_thr_fitted=1	! 3.8.16
+splineInt_min_fitted=10		! 3.8.17 (cannot be less than 3, which corresponds to 61 knots when the spline-fitting interval is [0, 180deg])
+splineInt_max_fitted=180	! 3.8.18
+nSplineKnots_max_fitted=62	! 3.8.19 (equivalent to absence of additional limitations, because the maximum possible number of spline knots is 61)
+splineRef_fitted0=-1		! 3.8.20
+splineRef_fitted1=1		! 3.8.21
+splineRef_fitted2=0		! 3.8.22
+splineRef_fitted3=-1		! 3.8.23
+splineArg_fitted1=2		! 3.8.24
+splineArg_fitted2=2		! 3.8.25
+splineLog_fitted=2		! 3.8.26
+minDeg_cos_fitted=1		! 3.8.26
+maxDeg_cos_fitted=3		! 3.8.28
+tol_spline_fitted=1e-4		! 3.8.29
+spline_combine=0		! 3.8.30
+spline_maxRelErr=0.1		! 3.8.31
+tol_0wt=0.5			! 3.8.32
+spline_tolRelSD=0.01		! 3.8.33
+relErr_tol_spl=1e-4		! 3.8.34
+spline_theta_rangeMin=180	! 3.8.35 (= spline_theta_max_fitted1 - spline_theta_min_fitted2, depends on the magnitude of correction of the DCS at large angles)
+spline_theta_rangeMax=180	! 3.8.36 (= spline_theta_max_fitted2 - spline_theta_min_fitted1)
+relCorrRangeMax1=0		! 3.8.37
+relCorrRangeMax2=0		! 3.8.38
+n_relCorrRangeMax=1		! 3.8.39
+smallAngleFraction=1		! 3.8.40
+CS_ref_spline=0			! 3.8.41 (if splineCS_wt_fitted=1, will be assigned the default value)
+splineDiff_wt=1			! 3.8.42 (used only when spline_combine=1)
+splineUnc_wt_fitted=1		! 3.8.43
+splineRes_wt_fitted=1		! 3.8.44
+splineCS_wt_fitted=1		! 3.8.45
+splineSF_wt=0			! 3.8.46
+geomAvg_fitted=0		! 3.8.47
+mainDevType_fitted=3		! 3.8.48
+devCapType_fitted=2		! 3.8.49
+
+! 3.9. Parameters controlling the large-angle polynomial extrapolation at small relative corrections:
+degree_extrap_min=1		! 3.9.1
+degree_extrap_max=10		! 3.9.2
+fitRef_extrap=1			! 3.9.3
+thrCorr_extrap1=0.05		! 3.9.4
+thrCorr_extrap2=0.3		! 3.9.5
+maxPosCorr_extrap=1		! 3.9.6
+start_extrap=110		! 3.9.7
+thrAngle_extrap1=160		! 3.9.8
+thrAngle_extrap2=170		! 3.9.9
+nFit_extrap=21			! 3.9.10
+minPoints_extrap=31		! 3.9.11
+minRatio_extrap=0.03		! 3.9.12
+maxChange_extrap=0.4		! 3.9.13
+maxDiff_mu_extrap=0		! 3.9.14
+
+! 3.10. Parameters controlling the type and number of additional datasets to be created:
+additionalFiles_fit=0		! 3.10.1
+extrap_files=0			! 3.10.2
+output_interm0=0		! 3.10.3
+output_interm1=0		! 3.10.4
+output_mu=0			! 3.10.5
+MA_file=0			! 3.10.6
+
+! 3.11. Parameters controlling the choice of the fitting function during the kmax-fitting:
+polyn_thr_CS=0.2		! 3.11.1
+polyn_thr_DCS1=0.2		! 3.11.2
+polyn_thr_DCS2=-1		! 3.11.3
+maxDeg_CS=6			! 3.11.4
+maxDeg_DCS1=6			! 3.11.5
+maxDeg_DCS2=6			! 3.11.6
+minDeg_CS=0			! 3.11.7
+minDeg_DCS1=0			! 3.11.8
+minDeg_DCS2=0			! 3.11.9
+polyn_relErr_tol=0.05		! 3.11.10
+simple_exp_CS=0			! 3.11.11
+simple_exp_DCS=2		! 3.11.12
+simple_exp_thr_CS=0.01		! 3.11.13
+simple_exp_thr_DCS1=0.01	! 3.11.14
+simple_exp_thr_DCS2=0.01	! 3.11.15
+d_exp_CS=1			! 3.11.16
+d_exp_DCS1=1			! 3.11.17
+d_exp_DCS2=1			! 3.11.18
+d_polyn_CS=0.5			! 3.11.19
+d_polyn_DCS1=0.5		! 3.11.20
+d_polyn_DCS2=0.5		! 3.11.21
+d_init_CS=0.00673794699908547	! 3.11.22 ( = exp(-5))
+d_init_DCS1=0.00673794699908547	! 3.11.23 ( = exp(-5))
+d_init_DCS2=0.00673794699908547	! 3.11.24 ( = exp(-5))
+vary_h_CS=10			! 3.11.25 (depends on accuracy_level)
+vary_h_DCS=0			! 3.11.26
+tol_corr_CS=0.005		! 3.11.27
+tol_corr_DCS=0.005		! 3.11.28
+tol_Nfit=10			! 3.11.29
+thr_ratio_h_CS=1		! 3.11.30
+thr_ratio_h_DCS=1e10		! 3.11.31
+fitFunc_CS=2			! 3.11.32
+fitFunc_DCS=2			! 3.11.33
+d_h_thr=0.002			! 3.11.34
+simple_fit_CS=0			! 3.11.35
+simple_fit_DCS=0		! 3.11.36
+thr_ratio_h2_CS=1		! 3.11.37 (used only when Npasses_CS=2)
+thr_ratio_h2_DCS=1e10		! 3.11.38 (used only when Npasses_DCS=2)
+fitFunc2_CS=2			! 3.11.39 (used only when Npasses_CS=2)
+fitFunc2_DCS=2			! 3.11.40 (used only when Npasses_DCS=2)
+
+! 3.12. Parameters controlling the alternative CS-fitting mode:
+T1_CS_mode_thr=10		! 3.12.1
+T2_CS_mode_thr=3		! 3.12.2
+relCorr_CS_mode_thr=0.3		! 3.12.3
+relSD_CS_mode_thr1=0.05		! 3.12.4
+relSD_CS_mode_thr2=0.005	! 3.12.5
+relDiff_CS_mode_thr=0.02	! 3.12.6
+relCorr_spl_theta_CS_mode_thr=0.01 ! 3.12.7
+retry_CS_mode=1			! 3.12.8
+
+! 3.13. Parameters defining the moving average interval of kmax:
+avg_period_min_CS=5		! 3.13.1 (= min(k2_step_last, avg_period_max_CS))
+avg_period_min_DCS=5		! 3.13.2 (= min(k2_step_last, avg_period_max_DCS))
+avg_period_max_CS=1000		! 3.13.3 (will be reduced to the value calculated from "avg_period_max_ratio"
+avg_period_max_DCS=1000		! 3.13.4 (will be reduced to the value calculated from "avg_period_max_ratio"
+avg_period_max_ratio=0.25	! 3.13.5
+
+! 3.14. Parameters defining the error thresholds:
+maxRelErr=0.05			! 3.14.1
+maxRelErr2=0.001		! 3.14.2
+nErrMax=6			! 3.14.3 (depends on T1)
+max_min_ratio_thr=10		! 3.14.4
+
+! 3.15. Parameters defining the names of input and output files, and the conditions for overwriting:
+'prefix_fit_CS='		! 3.15.1
+'prefix_fit_DCS='		! 3.15.2
+'prefix3='			! 3.15.3
+use_current_folder3=0		! 3.15.4
+'suffix3='			! 3.15.5
+iFit=1				! 3.15.6
+'suffix_spline=_spline'		! 3.15.7
+'suffix_extrap=_spline_extrap'	! 3.15.8
+'suffix_MA=_MA'			! 3.15.9
+'suffix3a='			! 3.15.10
+
+! 3.16. Parameters controlling calculation of the uncertainty of DCS:
+fit_test=1			! 3.16.1
+lmax3=-1			! 3.16.2
+lmax_decr3=1			! 3.16.3
+Kmax12=0			! 3.16.4
+'fn_lmax3=.'			! 3.16.5
+'folder_CS=.'			! 3.16.6
+theorSD_CS=1			! 3.16.7
+theorSD_DCS=1			! 3.16.8
+err_corr_ratio=0.1		! 3.16.9
+
+! 3.17. Parameters defining weight factors for averaging kmax-fitting results over different intervals:
+wt_Nfit_CS=1			! 3.17.1
+wt_Nfit_DCS=1			! 3.17.2
+wt_avg_CS=1			! 3.17.3
+wt_avg_DCS=1			! 3.17.4
+splineFit_wt=-1			! 3.17.5
+nAvg_CS=5			! 3.17.6
+nAvg_DCS=5			! 3.17.7
+fractAvg_CS=0.25		! 3.17.8
+fractAvg_DCS=0.5		! 3.17.9
+SDratio_CS=3			! 3.17.10
+SDratio_DCS=3			! 3.17.11
+
+! 3.18. Parameters controlling usage of the alternative kmax-fitted DCS:
+theta_min+=30			! 3.18.1
+thr_corrRatio+=10		! 3.18.2
+thr_diff+=0.03			! 3.18.3
+thr_relSD+=0.03			! 3.18.4
+thr_corr1+=0.99			! 3.18.5
+thr_corr2+=0.05			! 3.18.6
+theta_width_min+=3		! 3.18.7
+theta_width_max+=30		! 3.18.8
+extrap_offset+=20		! 3.18.9
+n_extrap+=5			! 3.18.10
+
+! 3.19. Other parameters:
+del_CS=1			! 3.19.1
+verbosity=0			! 3.19.2
+!checkTabPos=1			! 3.19.3 (same as No. 2.6.3, but is applied to file "CS_fitted.txt")

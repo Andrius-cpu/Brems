@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37516.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "Brems", "Brems.vfproj", "{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}"
+	ProjectSection(ProjectDependencies) = postProject
+		{91A84516-3AF6-46DE-8966-770B4B7C1965} = {91A84516-3AF6-46DE-8966-770B4B7C1965}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "Read_S_integrals", "Read_S_integrals\Read_S_integrals.vfproj", "{7D6614A7-6DEE-4D0A-B6D0-590B5BF04749}"
+	ProjectSection(ProjectDependencies) = postProject
+		{91A84516-3AF6-46DE-8966-770B4B7C1965} = {91A84516-3AF6-46DE-8966-770B4B7C1965}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "File_time", "File_time\File_time.vcxproj", "{91A84516-3AF6-46DE-8966-770B4B7C1965}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}.Debug|x64.ActiveCfg = Debug|x64
+		{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}.Debug|x64.Build.0 = Debug|x64
+		{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}.Release|x64.ActiveCfg = Release|x64
+		{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}.Release|x64.Build.0 = Release|x64
+		{7D6614A7-6DEE-4D0A-B6D0-590B5BF04749}.Debug|x64.ActiveCfg = Debug|x64
+		{7D6614A7-6DEE-4D0A-B6D0-590B5BF04749}.Debug|x64.Build.0 = Debug|x64
+		{7D6614A7-6DEE-4D0A-B6D0-590B5BF04749}.Release|x64.ActiveCfg = Release|x64
+		{7D6614A7-6DEE-4D0A-B6D0-590B5BF04749}.Release|x64.Build.0 = Release|x64
+		{91A84516-3AF6-46DE-8966-770B4B7C1965}.Debug|x64.ActiveCfg = Debug|x64
+		{91A84516-3AF6-46DE-8966-770B4B7C1965}.Debug|x64.Build.0 = Debug|x64
+		{91A84516-3AF6-46DE-8966-770B4B7C1965}.Release|x64.ActiveCfg = Release|x64
+		{91A84516-3AF6-46DE-8966-770B4B7C1965}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0FDBF57E-8FB3-430A-AC81-2F16E682FFAC}
+	EndGlobalSection
+EndGlobal

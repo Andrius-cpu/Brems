@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VisualStudioProject ProjectCreator="Intel Fortran" Keyword="Console Application" Version="11.0" ProjectIdGuid="{258AAE2B-7936-4EF8-8942-C1C5FA9731CB}">
+	<Platforms>
+		<Platform Name="x64"/>
+	</Platforms>
+	<Configurations>
+		<Configuration Name="Debug|x64" UseCompiler="ifxCompiler" OutputDirectory=".\" IntermediateDirectory=".\$(ConfigurationName)" TargetName="$(ProjectName)_debug">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" Optimization="optimizeDisabled" Preprocess="preprocessYes" DisableSpecificDiagnostics="8291" WarnInterfaces="true" FloatingPointModel="precise" Traceback="true" BoundsCheck="true" StackFrameCheck="true" RuntimeLibrary="rtMultiThreadedDebug"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateManifest="false" GenerateDebugInformation="true" SubSystem="subSystemConsole" StackReserveSize="500000000" StackCommitSize="500000000" AdditionalDependencies="File_time\File_time_debug.lib"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+		<Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory=".\" IntermediateDirectory=".\$(ConfigurationName)">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" Preprocess="preprocessYes" DisableSpecificDiagnostics="8291" FloatingPointModel="precise" FloatingPointSpeculation="fpSpeculationSafe"/>
+			<Tool Name="VFLinkerTool" AdditionalOptions="/LTCG" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateManifest="false" SubSystem="subSystemConsole" StackReserveSize="500000000" StackCommitSize="500000000" AdditionalDependencies="File_time\File_time.lib"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+	</Configurations>
+	<Files>
+		<Filter Name="Header Files" Filter="fi;fd;h;inc"/>
+		<Filter Name="Resource Files" Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe"/>
+		<Filter Name="Source Files" Filter="f90;for;f;fpp;ftn;def;odl;idl">
+			<Filter Name="Auxiliary programs">
+				<Filter Name="3j coefficients">
+					<File RelativePath=".\AuxiliaryPrograms\3j\F3J.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\3j\F3J_QP_MP.f"/>
+				</Filter>
+				<Filter Name="Exponential integral">
+					<File RelativePath=".\AuxiliaryPrograms\ExponentialIntegral\D1MACH.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\ExponentialIntegral\DCSEVL.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\ExponentialIntegral\de1.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\ExponentialIntegral\INITDS.f"/>
+				</Filter>
+				<Filter Name="First order ODEs">
+					<File RelativePath=".\AuxiliaryPrograms\FirstOrderODEs\DHPCG.F"/>
+					<File RelativePath=".\AuxiliaryPrograms\FirstOrderODEs\rksuite.f"/>
+				</Filter>
+				<Filter Name="Hypergeometric series">
+					<File RelativePath=".\AuxiliaryPrograms\HypergeometricSeries\acpa.f"/>
+				</Filter>
+				<Filter Name="Integration over semi-infinite interval">
+					<File RelativePath=".\AuxiliaryPrograms\IntegrationOverSemi-infiniteInterval\dqagi.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\IntegrationOverSemi-infiniteInterval\dqagie.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\IntegrationOverSemi-infiniteInterval\dqelg.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\IntegrationOverSemi-infiniteInterval\dqk15i.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\IntegrationOverSemi-infiniteInterval\dqpsrt.f"/>
+				</Filter>
+				<Filter Name="Logarithm of the gamma function">
+					<File RelativePath=".\AuxiliaryPrograms\LogarithmOfTheGammaFunction\CLOGAM.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\LogarithmOfTheGammaFunction\DLOGAM.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\LogarithmOfTheGammaFunction\q_lngam.f90"/>
+				</Filter>
+				<Filter Name="Matrix inversion">
+					<File RelativePath=".\AuxiliaryPrograms\MatrixInversion\DMINV.FOR"/>
+					<File RelativePath=".\AuxiliaryPrograms\MatrixInversion\QMINV.f90"/>
+				</Filter>
+				<Filter Name="Multidimensional quadrature">
+					<File RelativePath=".\AuxiliaryPrograms\MultidimensionalQuadrature\adapt.f"/>
+				</Filter>
+				<Filter Name="Multiple precision package">
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfuna.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfunb.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfunc.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfund.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfune.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfunf.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfung1.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpfunh1.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpmask13.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\mpmodule.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\MultiplePrecisionPackage\second.f90"/>
+				</Filter>
+				<Filter Name="Quadruple precision package">
+					<File RelativePath=".\AuxiliaryPrograms\QuadruplePrecisionPackage\quad_df_QC.f90"/>
+				</Filter>
+				<Filter Name="Random number generator">
+					<File RelativePath=".\AuxiliaryPrograms\RandomNumberGenerator\RAND.f"/>
+				</Filter>
+				<Filter Name="Smoothing">
+					<File RelativePath=".\AuxiliaryPrograms\Smoothing\DSG13.F"/>
+				</Filter>
+				<Filter Name="Spherical Bessel functions">
+					<File RelativePath=".\AuxiliaryPrograms\SphericalBesselFunctions\SphBes.f90"/>
+					<File RelativePath=".\AuxiliaryPrograms\SphericalBesselFunctions\types.f90"/>
+				</Filter>
+				<Filter Name="System of linear equations">
+					<File RelativePath=".\AuxiliaryPrograms\SystemOfLinearEquations\DGELS.f"/>
+					<File RelativePath=".\AuxiliaryPrograms\SystemOfLinearEquations\QGELS.F90"/>
+				</Filter>
+			</Filter>
+			<File RelativePath=".\Born_SM_appr.f90"/>
+			<File RelativePath=".\Brems.f90"/>
+			<File RelativePath=".\Brems_common.f90"/>
+			<File RelativePath=".\Brems_CS_interp.f90"/>
+			<File RelativePath=".\Brems_fit.f90"/>
+			<File RelativePath=".\Bremsstrahlung.f90"/>
+			<File RelativePath=".\FitExp.f90"/>
+			<File RelativePath=".\S_integrals.f90"/>
+		</Filter>
+		<File RelativePath=".\CONTRIBUTING.md"/>
+	</Files>
+	<Globals/>
+</VisualStudioProject>

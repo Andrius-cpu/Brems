@@ -1,0 +1,9 @@
+The files in this subfolder have been slighty modified in comparison with the original version of the MPFUN2020 package, which was downloaded from https://www.davidhbailey.com/dhbsoftware/. All changes are related to usage of the global precision level (as in MPFUN90, which is an older version of the MP package), instead of specifying it in each call to MP procedures (as in the original version of the MPFUN2020 package). The mentioned global precision level is stored in an integer variable mpnw, which is in the named common block /curprec/. In order to get or set the value of mpnw, the same subroutines that were used in MPFUN90 should be called, i.e., mpgetprecwords, mpgetprec, mpsetprecwords, mpsetprec. Those subroutines are defined in the file Brems_common.f90.
+
+The formal parameters of the MP procedures were not changed, but the argument storing the value of mpnw is not used, except in procedures where this argument is optional. In the latter procedures, the value of the latter argument is used to set not only the precision level of the current result (as in the original version of the MPFUN2020 package), but also the mentioned global precision level (mpnw).
+
+In addition, the value of the default standard precision level mpipl (defined in file mpfunf.f90) was increased from 4000 to 5000.
+
+The modified files were successfully tested using the code testmpfun.f90 included in the original MPFUN2020 package.
+
+The mentioned changes were applied not to all MP procedures defined in the MPFUN2020 package. The set of modified procedures includes all MP procedures used by the mentioned code testmpfun.f90, and all MP procedures used by BREMS. The MP procedures that were not modified would probably not work.
