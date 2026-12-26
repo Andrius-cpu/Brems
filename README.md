@@ -82,7 +82,7 @@ If you use **BREMS** or data generated with it in your research, please cite the
 2. **Extension to electron energies greater than 3 MeV (up to 30 MeV) and tabulated data libraries ($Z = 1\text{–}100$):**
    > A. Poškus, "Shape functions and singly differential cross sections of bremsstrahlung at electron energies from 10 eV to 3 MeV for $Z = 1\text{–}100$," *Atomic Data and Nuclear Data Tables*, Vol. 129–130, art. No. 101277, pp. 1–39 (2019). DOI: `10.1016/j.adt.2019.03.002`
    >
-   > A. Poškus, "Calculation of double differential cross sections of electron–atom bremsstrahlung by the relativistic partial-wave method at electron energies greater than 3 MeV," *Nuclear Instruments and Methods in Physics Research Section B*, Vol. 508, pp. 49–62 (2021). DOI: `10.1016/j.nimb.2021.10.005`
+   > A. Poškus, "Calculation of double differential cross sections of electron–atom bremsstrahlung by the relativistic partial-wave method at electron energies greater than 3 MeV," *Nuclear Instruments and Methods in Physics Research Section B*, Vol. 508, pp. 49–62 (2021). DOI: `10.1016/j.nimb.2021.10.003`
    >
    > A. Poškus, "Double and single differential cross sections of electron-atom bremsstrahlung at electron energies up to 30 MeV for $Z = 1\text{–}100$," *Atomic Data and Nuclear Data Tables*, Vol. 166, art. No. 101734, pp. 1–40 (2025). DOI: `10.1016/j.adt.2025.101734`
 
@@ -115,7 +115,7 @@ If you use **BREMS** or data generated with it in your research, please cite the
   volume  = {508},
   pages   = {49--62},
   year    = {2021},
-  doi     = {10.1016/j.nimb.2021.10.005}
+  doi     = {10.1016/j.nimb.2021.10.003}
 }
 
 @article{Poskus2025_ADNDT,
