@@ -47,7 +47,7 @@ Sample output files and the Windows batch file used to create them are located i
 
 ---
 
-## Operation Instructions
+## Operation Instructions 
 
 1. **Obtain the source code:** Clone the repository (`git clone <repository-url>`) or download and extract the archive into a local folder named `Brems`.
 2. **Compile and build the executable (`Brems.exe`):**
